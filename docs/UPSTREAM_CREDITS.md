@@ -29,7 +29,7 @@ contributors remain credited here even where their game-specific features were r
 
 The portable Linux builder uses controlled Ubuntu 22.04/GCC 14 dependencies
 and provides the player binaries plus corresponding licensed source archives.
-The port remains experimental; verified early-game testing is not a complete playthrough.
+Verified early-game testing is not a complete playthrough.
 
 ## Research and reverse-engineering tools
 

@@ -1,6 +1,6 @@
 # Sakura Wars (CUSA16429): Linux distribution guide
 
-This guide covers the **Sakura Wars PS4RT** Linux source and portable runtime release for **CUSA16429 v1.01**. PS4RT is an experimental, game-specific native x86-64 compatibility runtime adapted from the earlier PS4RT porting lineage and shadPS4's rendering foundation. Keep the upstream credits, copyright, GPL and third-party notices intact.
+This guide covers the **Sakura Wars PS4RT** Linux source and portable runtime release for **CUSA16429 v1.01**. PS4RT is a game-specific native x86-64 compatibility runtime adapted from the earlier PS4RT porting lineage and shadPS4's rendering foundation. Keep the upstream credits, copyright, GPL and third-party notices intact.
 
 **The release contains no PS4 game data, firmware, update/DLC PKGs, decryption keys, or saved games.** Players provide their own extracted, plaintext CUSA16429 directory and, when necessary, a matching v1.01 update PKG.
 
@@ -37,7 +37,7 @@ For a full walkthrough, see [Linux binary release](LINUX_BINARY_RELEASE.md) and 
 
 The prebuilt runtime targets **native Linux x86-64 / AMD64**, **glibc 2.35+**, Python 3 and a working Vulkan 1.3-capable graphics/display stack. It bundles audited application libraries, including SDL3, FFmpeg, Crypto++ and the native PKG extractor, with relative ELF `$ORIGIN` library paths. ARM64, FEX and Box64 translation are unsupported/unverified.
 
-**Fedora with AMD/RADV graphics** has been gameplay-tested through **Chapters 1–3**, including first-boot save creation, saving/loading, controller use, cinematics and combat. Chapters 4 onward, all Linux distributions and additional GPUs have not been exhaustively tested; Steam Deck/SteamOS compatibility is not asserted here. This is a title-specific experimental runtime, not a general PS4 emulator.
+**Fedora with AMD/RADV graphics** has been gameplay-tested through **Chapters 1–3**, including first-boot save creation, saving/loading, controller use, cinematics and combat. Chapters 4 onward, all Linux distributions and additional GPUs have not been exhaustively tested; Steam Deck/SteamOS compatibility is not asserted here. This is a title-specific runtime, not a general PS4 emulator.
 
 In the **current source**, open the PS4RT settings overlay with **Insert** or
 **L2 + R3 click**. Available internal render resolutions span 1024×576 through

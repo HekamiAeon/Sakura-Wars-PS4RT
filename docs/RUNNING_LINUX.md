@@ -1,6 +1,6 @@
 # Running Sakura Wars PS4RT on Linux
 
-Sakura Wars PS4RT is an experimental, game-specific x86-64 Linux compatibility runtime for **CUSA16429 v1.01**. No game files are distributed. Players should use the prebuilt [v1.2 release](https://github.com/HekamiAeon/Sakura-Wars-PS4RT/releases/tag/v1.2); compiling from source is for developers.
+Sakura Wars PS4RT is a game-specific x86-64 Linux compatibility runtime for **CUSA16429 v1.01**. No game files are distributed. Players should use the prebuilt [v1.2 release](https://github.com/HekamiAeon/Sakura-Wars-PS4RT/releases/tag/v1.2); compiling from source is for developers.
 
 ## 1. Download and run the portable
 
