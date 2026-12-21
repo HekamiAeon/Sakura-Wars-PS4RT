@@ -27,10 +27,15 @@ def unpack(fmt, data, offset):
 def parse_self(data):
     if not data:  # read_self names the file; this covers every other way in
         raise ValueError('empty SELF (0 bytes)')
-    if span(data, 0, 4) != b'O\x15=\x1d':
-        raise ValueError("expected PS4 SELF")
-    count, = unpack('<H', data, 24)
-    base = 32 + count * 32
+    magic = span(data, 0, 4)
+    if magic == b'\x7fELF':  # dump already unwrapped from its SELF
+        plain, count, base = True, 0, 0
+    elif magic == b'O\x15=\x1d':
+        plain = False
+        count, = unpack('<H', data, 24)
+        base = 32 + count * 32
+    else:
+        raise ValueError("expected PS4 SELF or ELF")
     header = unpack('<16sHHIQQQIHHHHHH', data, base)
     if header[0][:7] != b'\x7fELF\x02\x01\x01' or header[2] != 62:
         raise ValueError("expected little-endian x86-64 ELF")
@@ -46,6 +51,9 @@ def parse_self(data):
     header_end = header[5] + header[10] * 56
     elf[:header_end] = span(data, base, header_end)
     covered = [(0, header_end)]
+    if plain:
+        elf[:] = span(data, 0, end)
+        covered = [(0, end)]
     segments = []
     for i in range(count):
         flags, off, size, mem = unpack('<QQQQ', data, 32 + i * 32)
