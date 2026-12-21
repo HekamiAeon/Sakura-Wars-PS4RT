@@ -60,6 +60,13 @@ class SelfTests(unittest.TestCase):
         self.assertEqual(ph[0]['vaddr'], 0)
         self.assertEqual(missing, [])
 
+    def test_plain_elf_matches_unwrapped_self(self):
+        wrapped = parse_self(fixture())[0]
+        plain = bytearray(0x1010)
+        plain[:120] = fixture()[64:184]
+        plain[0x1000:] = bytes(range(16))
+        self.assertEqual(parse_self(plain)[0], wrapped)
+
     def test_truncated_payload_rejected(self):
         with self.assertRaisesRegex(ValueError, 'out of bounds'):
             parse_self(fixture()[:-1])
